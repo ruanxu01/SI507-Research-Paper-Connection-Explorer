@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; --ink: #162f32; --muted: #4d6262; --line: #d2dcd6; --accent: #10635a; }
+body { margin: 0; font: 16px/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #f5f5ee }
+a { color: var(--accent); text-underline-offset: .2em }
+a:hover { color: #913e1e }
+header { background: #133c39; color: #fff; }
+nav, main, footer { max-width: 1040px; margin: auto; padding: 0 30px }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; min-height: 64px; padding-block: 12px }
+nav a { color: #eef7ec; text-decoration: none; font-size: .95rem }
+nav a[aria-current=page] { text-decoration: underline; text-underline-offset: .45em }
+nav a:hover { color: #f1c69e }
+.brand { font: bold 1.1rem Georgia, serif; margin-right: auto }
+main { padding-top: 40px; padding-bottom: 32px; min-height: 68vh }
+h1, h2, h3 { line-height: 1.16; text-wrap: balance }
+h1 { margin: 0 0 16px; font: 500 clamp(2.3rem,5vw,3.8rem)/1.08 Georgia,serif; letter-spacing: -.04em; max-width: 880px }
+h2 { font: 500 1.65rem/1.2 Georgia,serif; margin: 30px 0 12px }
+p { max-width: 75ch }
+.lead { color: var(--muted); font-size: 1.12rem }
+form, .panel { background: #fffefa; border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-top: 20px }
+.row, .numbers { display: flex; flex-wrap: wrap; gap: 14px; align-items: end }
+label { font-size: .93rem; font-weight: 600; flex: 1 1 210px; min-width: 0 }
+input,select { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #869b93; border-radius: 5px; font: inherit; background: white; color: var(--ink) }
+button { padding: 12px 19px; background: var(--accent); color: #fff; border: 0; border-radius: 5px; font: 600 .94rem/1.5 inherit; cursor: pointer }
+button:hover { background: #18463e }
+:focus-visible { outline: 3px solid #ca7e2c; outline-offset: 3px }
+small,.note { color: var(--muted) }
+.numbers { gap: 28px; margin: 25px 0 }
+.numbers strong { display: block; font: 500 1.9rem Georgia,serif }
+ul.works, ol.trail { padding: 0; list-style: none }
+.works li, .trail li { border-top: 1px solid var(--line); padding: 8px 0 }
+.works a,.trail a { font-weight: 600; text-decoration: none }
+.works a:hover,.trail a:hover { text-decoration: underline }
+.pid { margin-left: .5rem; font-size: .83rem; color: var(--muted) }
+.relation { display: block; color: #8b451e; font-size: .92rem }
+footer { border-top: 1px solid var(--line); padding-block: 18px 36px; color: var(--muted); font-size: .92rem }
+@media(max-width:600px){nav,main,footer { padding-inline: 16px } nav { gap: .9rem } .brand { flex-basis: 100% } form, .panel { padding: 15px } .pid { display:block; margin:0 }}

@@ -1,0 +1,77 @@
+"""Exercise public entry points with the committed dataset and real paper IDs."""
+from html.parser import HTMLParser
+from urllib.parse import urlencode
+
+import pytest
+
+from explorer.__main__ import main
+from explorer.data import load
+from explorer.graph import CitationGraph
+from explorer.web import DEMO, render
+
+
+@pytest.fixture(scope="module")
+def graph():
+    return CitationGraph(load())
+
+
+def test_offline_demo(graph):
+    a, b = DEMO
+    assert graph.compare(a, b).shared == {"W2626778328"}
+    assert graph.path(a, b) is None
+    assert graph.path(a, b, True) == [a, "W2626778328", b]
+    assert sum(graph.components()) == len(graph.ids)
+    assert graph.edge_count == sum(len(graph.citing(pid)) for pid in graph.ids)
+
+
+@pytest.mark.parametrize("args,expected", [
+    (["stats"], "28,356 directed citations"),
+    (["search", "graph attention"], "W2766453196"),
+    (["paper", DEMO[0], "--limit", "1"], "truncated"),
+    (["compare", *DEMO], "1 shared / 99 distinct"),
+    (["path", *DEMO, "--either"], "is cited by"),
+    (["path", *DEMO], "No chain"),
+])
+def test_cli(args, expected, capsys):
+    main(args)
+    assert expected in capsys.readouterr().out
+
+
+def test_unknown_paper_is_user_error(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["paper", "W999999999999999999"])
+    assert exc.value.code == 2
+    assert "outside this collection" in capsys.readouterr().err
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.urls.append(dict(attrs)["href"])
+
+
+def test_browser_demo_links_render_actionable_results(graph):
+    status, home = render(graph, "/")
+    assert status == 200
+    links = Links()
+    links.feed(home)
+    for path, expected in [("/compare?", "1 shared references"), ("/path?", "2 citation hops")]:
+        target = next(url for url in links.urls if url.startswith(path))
+        status, result = render(graph, target)
+        assert status == 200 and expected in result
+        assert "Attention Is All You Need" in result
+
+
+def test_browser_controls_accept_titles_and_escape_user_text(graph):
+    left, right = DEMO
+    query = urlencode({"left": f"{graph.title(left)} [{left}]", "right": right})
+    assert "No chain found" in render(graph, "/path?" + query)[1]
+    assert "truncated" in render(graph, "/paper?id=" + left)[1]
+    assert render(graph, "/unknown")[0] == 404
+    assert render(graph, "/paper?id=bad")[0] == 400
+    assert "<script>" not in render(graph, "/?q=%3Cscript%3E")[1]
+    assert "Most cited works" in render(graph, "/collection")[1]
