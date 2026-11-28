@@ -1,10 +1,13 @@
 """Compare equal lookup workloads and BFS results across nested real collections."""
+import argparse
 import random
 from collections import deque
+from pathlib import Path
 from statistics import median
 from time import perf_counter
 
-from .data import load
+from .collect import archive_rows
+from .data import Paper, consolidate, load
 from .graph import CitationGraph
 
 
@@ -40,7 +43,22 @@ def timed(fn, repeats=3):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expansion", action="store_true",
+                        help="compare the initial topic searches with reference enrichment")
+    parser.add_argument("--archive-dir", type=Path, help="read the pinned raw JSON files locally")
+    args = parser.parse_args()
     papers = list(load())
+    if args.expansion:
+        seeds = consolidate(archive_rows(args.archive_dir, include_enrichment=False))
+        print("sample | metadata records | citations between those records | largest group | groups")
+        for name, records in (("search only", seeds), ("enriched", papers)):
+            ids = {p.id for p in records}
+            internal = CitationGraph(Paper(p.id, p.title, p.year, tuple(ids.intersection(p.references)))
+                                     for p in records)
+            sizes = internal.components()
+            print(f"{name} | {len(records)} | {internal.edge_count} | {sizes[0]} | {len(sizes)}")
+        return
     # Nested samples from a fixed permutation, not the provider's ID or ranking order.
     random.Random(507).shuffle(papers)
     print("records | nodes | arcs | largest weak component | BFS reached | "

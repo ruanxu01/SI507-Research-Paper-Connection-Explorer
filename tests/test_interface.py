@@ -59,7 +59,7 @@ def test_browser_demo_links_render_actionable_results(graph):
     assert status == 200
     links = Links()
     links.feed(home)
-    for path, expected in [("/compare?", "1 shared references"), ("/path?", "2 citation hops")]:
+    for path, expected in [("/compare?", "1 shared reference</h2>"), ("/path?", "2 citation hops")]:
         target = next(url for url in links.urls if url.startswith(path))
         status, result = render(graph, target)
         assert status == 200 and expected in result

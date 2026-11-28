@@ -18,9 +18,9 @@ def get_json(url, headers=None):
         return json.load(response)
 
 
-def archive_rows(directory=None):
+def archive_rows(directory=None, *, include_enrichment=True):
     for topic in TOPICS:
-        for suffix in ("", "-refs"):
+        for suffix in (("", "-refs") if include_enrichment else ("",)):
             name = topic + suffix + ".json"
             if directory is None:
                 page = get_json(ARCHIVE + name)

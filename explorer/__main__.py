@@ -40,9 +40,11 @@ def main(argv=None):
         sub.add_argument("--limit", type=int, default=15)
     path.add_argument("--either", action="store_true", help="also travel against citation direction")
     commands.add_parser("stats", help="summarize size and weak connectivity")
-    web = commands.add_parser("web", help="open the local browser interface")
+    web = commands.add_parser("web", help="serve the local browser interface")
     web.add_argument("--port", type=int, default=8501)
     args = parser.parse_args(argv)
+    if args.command == "web" and not 0 <= args.port <= 65535:
+        parser.error("--port must be between 0 and 65535")
     if getattr(args, "limit", 1) < 1:
         parser.error("--limit must be positive")
     try:

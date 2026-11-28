@@ -20,7 +20,7 @@ form, .panel { background: #fffefa; border: 1px solid var(--line); border-radius
 .row, .numbers { display: flex; flex-wrap: wrap; gap: 14px; align-items: end }
 label { font-size: .93rem; font-weight: 600; flex: 1 1 210px; min-width: 0 }
 input,select { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #869b93; border-radius: 5px; font: inherit; background: white; color: var(--ink) }
-button { padding: 12px 19px; background: var(--accent); color: #fff; border: 0; border-radius: 5px; font: 600 .94rem/1.5 inherit; cursor: pointer }
+button { padding: 12px 19px; background: var(--accent); color: #fff; border: 0; border-radius: 5px; font-family: inherit; font-size: .94rem; font-weight: 600; cursor: pointer }
 button:hover { background: #18463e }
 :focus-visible { outline: 3px solid #ca7e2c; outline-offset: 3px }
 small,.note { color: var(--muted) }

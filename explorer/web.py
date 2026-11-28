@@ -125,7 +125,8 @@ def pair_page(g, path, params):
     else:
         result = g.compare(a, b)
         score = "undefined (both lists are empty)" if result.jaccard is None else f"{result.jaccard:.1%}"
-        body += (f"<h2>{len(result.shared)} shared references</h2><p>{work_link(g, a)} and {work_link(g, b)} "
+        label = "reference" if len(result.shared) == 1 else "references"
+        body += (f"<h2>{len(result.shared)} shared {label}</h2><p>{work_link(g, a)} and {work_link(g, b)} "
                  f"have {result.union_size} distinct observed references between them. Jaccard overlap is {score}.</p>")
         if g.papers[a].truncated or g.papers[b].truncated:
             body += '<p class="note">The archive flags at least one of these bibliographies as truncated.</p>'
