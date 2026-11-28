@@ -4,7 +4,7 @@ from itertools import permutations, product
 import pytest
 
 from explorer.data import Paper
-from explorer.graph import CitationGraph
+from explorer.graph import CitationGraph, shortest_chain
 
 
 def graph_from(ids, edges):
@@ -44,6 +44,12 @@ def test_competing_three_and_two_hop_routes():
     g = graph_from(["W1","W2","W3","W4","W5"],
                    [("W1","W2"),("W2","W3"),("W3","W5"),("W1","W4"),("W4","W5")])
     assert g.path("W1", "W5") == ["W1", "W4", "W5"]
+
+
+def test_stack_traversal_would_choose_the_long_branch_first():
+    # A LIFO queue expands C and D before B, locking in the three-hop predecessor.
+    ordered = {"A": ("B", "C"), "B": ("E",), "C": ("D",), "D": ("E",), "E": ()}
+    assert shortest_chain("A", "E", ordered.__getitem__) == ["A", "B", "E"]
 
 
 def test_shared_boundary_work_can_bridge_two_papers():

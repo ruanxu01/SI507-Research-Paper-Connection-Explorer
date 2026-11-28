@@ -1,5 +1,6 @@
 """Exercise public entry points with the committed dataset and real paper IDs."""
 from html.parser import HTMLParser
+from io import BytesIO
 from urllib.parse import urlencode
 
 import pytest
@@ -7,7 +8,7 @@ import pytest
 from explorer.__main__ import main
 from explorer.data import load
 from explorer.graph import CitationGraph
-from explorer.web import DEMO, render
+from explorer.web import DEMO, handler_for, render
 
 
 @pytest.fixture(scope="module")
@@ -75,3 +76,29 @@ def test_browser_controls_accept_titles_and_escape_user_text(graph):
     assert render(graph, "/paper?id=bad")[0] == 400
     assert "<script>" not in render(graph, "/?q=%3Cscript%3E")[1]
     assert "Most cited works" in render(graph, "/collection")[1]
+
+
+@pytest.mark.parametrize("target,status,expected", [
+    ("/path?left=W4312933868&right=W2990957769&mode=either", 200, "2 citation hops"),
+    ("/paper?id=bad", 400, "Check your input"),
+    ("/no-such-page", 404, "Page not found"),
+])
+def test_http_request_and_response_bytes(graph, target, status, expected):
+    # Exercise HTTP parsing, dispatch, headers and UTF-8 encoding without a port.
+    class Connection:
+        def __init__(self):
+            self.sent = bytearray()
+
+        def makefile(self, mode, buffering):
+            return BytesIO(f"GET {target} HTTP/1.0\r\nHost: localhost\r\n\r\n".encode())
+
+        def sendall(self, data):
+            self.sent.extend(data)
+
+    connection = Connection()
+    handler_for(graph)(connection, ("127.0.0.1", 12345), None)
+    headers, body = bytes(connection.sent).split(b"\r\n\r\n", 1)
+    assert headers.startswith(f"HTTP/1.0 {status} ".encode())
+    assert f"Content-Length: {len(body)}".encode() in headers
+    assert b"Content-Type: text/html; charset=utf-8" in headers
+    assert expected in body.decode("utf-8")

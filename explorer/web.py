@@ -174,7 +174,8 @@ def render(g, target):
                     'within the loaded collection.</footer></html>')
 
 
-def serve(graph, port):
+def handler_for(graph):
+    """Bind an immutable collection to a standard-library HTTP request handler."""
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             status, document = render(graph, self.path)
@@ -184,7 +185,12 @@ def serve(graph, port):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
-    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+    return Handler
+
+
+def serve(graph, port):
+    handler = handler_for(graph)
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
         print(f"Open http://127.0.0.1:{server.server_port} in your browser. Press Ctrl+C to stop.", flush=True)
         try:
             server.serve_forever()
