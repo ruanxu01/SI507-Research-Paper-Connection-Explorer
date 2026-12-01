@@ -75,6 +75,8 @@ def main(argv=None):
             found = g.path(args.left, args.right, args.either)
             if found is None:
                 print("No chain in this collection for the selected direction.")
+                if not args.either:
+                    print("Retry with --either to follow citations in both directions.")
             else:
                 print(f"{len(found)-1} hops\n{record(g, found[0])}")
                 for left, right in zip(found, found[1:]):

@@ -51,6 +51,22 @@ def test_cli_compare_identifies_truncated_bibliographies(tmp_path, capsys):
     assert "truncated" not in capsys.readouterr().out
 
 
+def test_cli_path_retry_hint_depends_on_direction_and_result(tmp_path, capsys):
+    data = tmp_path / "papers.jsonl"
+    save([Paper("W1", "Source", None, ("W2",)),
+          Paper("W3", "Isolated", None, ())], data)
+    path = ["--data", str(data), "path"]
+    main([*path, "W2", "W1"])
+    assert "Retry with --either" in capsys.readouterr().out
+    main([*path, "W2", "W1", "--either"])
+    assert "is cited by" in capsys.readouterr().out
+    main([*path, "W1", "W3", "--either"])
+    output = capsys.readouterr().out
+    assert "No chain" in output and "--either" not in output
+    main([*path, "W1", "W2"])
+    assert "--either" not in capsys.readouterr().out
+
+
 def test_unknown_paper_is_user_error(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["paper", "W999999999999999999"])
