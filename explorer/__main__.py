@@ -67,6 +67,9 @@ def main(argv=None):
             result = g.compare(args.left, args.right)
             score = "undefined (both empty)" if result.jaccard is None else f"{result.jaccard:.3f}"
             print(f"{len(result.shared)} shared / {result.union_size} distinct observed references. Jaccard {score}.")
+            for pid in dict.fromkeys(map(g.resolve, (args.left, args.right))):
+                if g.papers[pid].truncated:
+                    print(f"The source export truncated the bibliography for {pid}.")
             listing(g, sorted(result.shared), args.limit)
         elif args.command == "path":
             found = g.path(args.left, args.right, args.either)
