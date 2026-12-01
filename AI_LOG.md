@@ -15,3 +15,7 @@
 | Report performance | Replaced an anticipated speed claim with measured medians, inspected-edge counts and an equality check on complete distance maps. | At full size, both implementations reached 4,687 works from the same start. The two indexes supplied 7,887 outgoing neighbor entries and the flat representation examined 132,904,572 pairs. |
 
 The explorer uses deterministic graph algorithms for its answers. No model is called by the running product.
+
+## December 1, 2026
+
+Codex updated the CLI on the homework server. Bibliography comparisons now identify works with truncated reference lists. After an unsuccessful directed path search, the CLI suggests retrying with `--either`. The new tests use small offline snapshots to exercise both messages.
