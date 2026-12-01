@@ -6,7 +6,7 @@ from urllib.parse import urlencode
 import pytest
 
 from explorer.__main__ import main
-from explorer.data import load
+from explorer.data import Paper, load, save
 from explorer.graph import CitationGraph
 from explorer.web import DEMO, handler_for, render
 
@@ -36,6 +36,19 @@ def test_offline_demo(graph):
 def test_cli(args, expected, capsys):
     main(args)
     assert expected in capsys.readouterr().out
+
+
+def test_cli_compare_identifies_truncated_bibliographies(tmp_path, capsys):
+    data = tmp_path / "papers.jsonl"
+    save([Paper("W1", "First", None, ("W3",), True),
+          Paper("W2", "Second", None, ("W3",))], data)
+    main(["--data", str(data), "compare", "W2", "https://openalex.org/w1"])
+    output = capsys.readouterr().out
+    assert "1 shared / 1 distinct" in output
+    assert "truncated the bibliography for W1." in output
+    assert "truncated the bibliography for W2." not in output
+    main(["--data", str(data), "compare", "W2", "W2"])
+    assert "truncated" not in capsys.readouterr().out
 
 
 def test_unknown_paper_is_user_error(capsys):
