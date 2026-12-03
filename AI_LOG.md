@@ -15,3 +15,7 @@
 | Report performance | Replaced an anticipated speed claim with measured medians, inspected-edge counts and an equality check on complete distance maps. | At full size, both implementations reached 4,687 works from the same start. The two indexes supplied 7,887 outgoing neighbor entries and the flat representation examined 132,904,572 pairs. |
 
 The explorer uses deterministic graph algorithms for its answers. No model is called by the running product.
+
+## December 3, 2026 · ChatGPT / Codex
+
+Shawn asked for the combined proposal and check-in in Markdown, with instructions for any details he needed to supply. The draft follows the three parts in the revised handout and includes fresh terminal output comparing the latent diffusion paper with *SuperGlue*. The target grade and personal confirmation were left for Shawn to select.
