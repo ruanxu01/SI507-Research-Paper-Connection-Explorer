@@ -67,11 +67,16 @@ def main(argv=None):
             result = g.compare(args.left, args.right)
             score = "undefined (both empty)" if result.jaccard is None else f"{result.jaccard:.3f}"
             print(f"{len(result.shared)} shared / {result.union_size} distinct observed references. Jaccard {score}.")
+            for pid in dict.fromkeys(map(g.resolve, (args.left, args.right))):
+                if g.papers[pid].truncated:
+                    print(f"The source export truncated the bibliography for {pid}.")
             listing(g, sorted(result.shared), args.limit)
         elif args.command == "path":
             found = g.path(args.left, args.right, args.either)
             if found is None:
                 print("No chain in this collection for the selected direction.")
+                if not args.either:
+                    print("Retry with --either to follow citations in both directions.")
             else:
                 print(f"{len(found)-1} hops\n{record(g, found[0])}")
                 for left, right in zip(found, found[1:]):

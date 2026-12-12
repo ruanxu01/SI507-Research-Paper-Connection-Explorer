@@ -16,6 +16,10 @@
 
 The explorer uses deterministic graph algorithms for its answers. No model is called by the running product.
 
+## December 1, 2026
+
+Codex updated the CLI on the homework server. Bibliography comparisons now identify works with truncated reference lists. After an unsuccessful directed path search, the CLI suggests retrying with `--either`. The new tests use small offline snapshots to exercise both messages.
+
 ## December 3, 2026 · ChatGPT / Codex
 
 Shawn asked for the combined proposal and check-in in Markdown, with instructions for any details he needed to supply. The draft follows the three parts in the revised handout and includes fresh terminal output comparing the latent diffusion paper with *SuperGlue*. The target grade and personal confirmation were left for Shawn to select.
