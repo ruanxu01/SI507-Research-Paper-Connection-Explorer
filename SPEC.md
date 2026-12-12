@@ -30,6 +30,16 @@ The shipped dataset contains 749 input rows and 715 distinct metadata records. A
 | Find a chain | Directed mode follows citing → cited. Either-direction mode permits either orientation on every hop. Return any minimum-hop chain, including both endpoints, with each hop labeled according to the actual citation. Two equal known endpoints yield one work and zero hops. Distinct unreachable endpoints yield no chain. An unknown endpoint is an input error. |
 | Summarize | Count unique work IDs, metadata records, unique directed arcs and weakly connected components, including isolates. The browser ranks works with metadata by local incoming count and breaks ties by ID. |
 
+### Streamlit dashboard
+
+The dashboard reads the same bundled snapshot and uses the same graph as the CLI. It caches the read-only indexes by file modification time and size. A change in snapshot content after reloading resets the current selection and benchmark. The worked example and historical enrichment comparison appear only with the bundled snapshot.
+
+- Overview ranks the five most cited metadata records by local incoming count, then ID. Publication counts include records with a year. In the example, the two large colored nodes are the source papers. Each outer dot is a reference exclusive to that bibliography. The gold node belongs to both.
+- Search papers starts with every metadata record when the field is blank. A nonblank query uses the search contract above. An optional exact year filter excludes unknown years. Users can sort by local citer count, title or newest year and inspect one result. Records without metadata have no known reference list.
+- Compare partitions the observed union into references unique to each paper and references they share. A zero union yields undefined Jaccard overlap. The selected pair carries over to Citation chain. Only works with metadata can be compared.
+- Citation chain accepts known IDs including boundary works. It initially allows either direction. Arrows always point from the citing work to the cited one. An upward arrow records a reverse step, and a two-headed arrow records reciprocal citations.
+- Analytics counts incoming citations for metadata works and weak components over all nodes. Its optional benchmark uses the same measurements and distance checks as the terminal. The chart uses a logarithmic time axis. Timings belong to the current session and machine.
+
 ## Why index citations?
 
 Each Paper holds immutable source metadata. CitationGraph builds outgoing and incoming hash-set indexes. A FIFO breadth-first search marks each work when first discovered and stores its predecessor. With unit-cost citations, all vertices at distance k are expanded before vertices at k + 1. The first predecessor therefore reconstructs a minimum-hop path. Incoming neighbors make it possible to find two papers citing the same third work without scanning every bibliography. Neighbor order can change which tied chain is returned.

@@ -42,6 +42,26 @@ def timed(fn, repeats=3):
     return result, median(times)
 
 
+def measure(papers):
+    """Yield the same three timed workloads for the terminal and dashboard."""
+    papers = list(papers)
+    random.Random(507).shuffle(papers)
+    start = max(papers[:50], key=lambda p: len(p.references)).id
+    for n in sorted({min(50, len(papers)), min(250, len(papers)), len(papers)}):
+        subset = papers[:n]
+        g = CitationGraph(subset)
+        baseline = FlatEdges(subset)
+        indexed, index_ms = timed(lambda: distances(start, g.references))
+        scanned, flat_ms = timed(lambda: distances(start, baseline.references))
+        if indexed != scanned:
+            raise AssertionError("Indexed and flat distances disagree")
+        visits = sum(len(g.references(pid)) for pid in indexed)
+        yield {"records": n, "nodes": len(g.ids), "arcs": g.edge_count,
+               "largest": g.components()[0], "reached": len(indexed),
+               "visits": visits, "checks": len(indexed) * g.edge_count,
+               "indexed_ms": index_ms, "flat_ms": flat_ms, "start": start}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expansion", action="store_true",
@@ -59,24 +79,13 @@ def main():
             sizes = internal.components()
             print(f"{name} | {len(records)} | {internal.edge_count} | {sizes[0]} | {len(sizes)}")
         return
-    # Nested samples from a fixed permutation, not the provider's ID or ranking order.
-    random.Random(507).shuffle(papers)
     print("records | nodes | arcs | largest weak component | BFS reached | "
           "indexed visits | scan checks | indexed ms | scan ms")
-    for n in (50, 250, len(papers)):
-        subset = papers[:n]
-        g = CitationGraph(subset)
-        baseline = FlatEdges(subset)
-        # Same start at all scales. Restrict the choice to the smallest sample.
-        start = max(papers[:50], key=lambda p: len(p.references)).id
-        indexed, index_ms = timed(lambda: distances(start, g.references))
-        scanned, flat_ms = timed(lambda: distances(start, baseline.references))
-        if indexed != scanned:
-            raise AssertionError("Indexed and flat distances disagree")
-        visits = sum(len(g.references(pid)) for pid in indexed)
-        print(f"{n} | {len(g.ids)} | {g.edge_count} | {g.components()[0]} | {len(indexed)} | "
-              f"{visits} | {len(indexed) * g.edge_count} | {index_ms:.3f} | {flat_ms:.3f}")
-    print("Start:", start, g.title(start))
+    for row in measure(papers):
+        print(("{records} | {nodes} | {arcs} | {largest} | {reached} | "
+               "{visits} | {checks} | {indexed_ms:.3f} | {flat_ms:.3f}").format(**row))
+    start = row["start"]
+    print("Start:", start, next(p.title for p in papers if p.id == start))
 
 
 if __name__ == "__main__":

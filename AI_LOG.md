@@ -23,3 +23,17 @@ Codex updated the CLI on the homework server. Bibliography comparisons now ident
 ## December 3, 2026 · ChatGPT / Codex
 
 Shawn asked for the combined proposal and check-in in Markdown, with instructions for any details he needed to supply. The draft follows the three parts in the revised handout and includes fresh terminal output comparing the latent diffusion paper with *SuperGlue*. The target grade and personal confirmation were left for Shawn to select.
+
+## December 12, 2026 · ChatGPT / Codex · Requirements review
+
+Shawn asked for a comparison of the final deliverables handout with the project. Codex checked the local and GitHub versions in separate clean clones, ran the CLI and tests, rebuilt the archived data, and tried a stack traversal in memory. The test rejected the longer path. The review found different log entries and tests on the two branches. Shawn merged the histories. The review also identified Streamlit as an opportunity to address the Strong interface criterion.
+
+## December 12, 2026 · ChatGPT / Codex · Streamlit dashboard
+
+Shawn asked how Streamlit would fit the project and requested the proposed dashboard, tests and documentation. Codex kept the original CLI, local web server, offline data and graph methods so all three interfaces use the same algorithms. The benchmark now shares one measurement routine between the terminal and dashboard. It runs on demand because timing the flat scan on every interaction would slow down exploration.
+
+Codex added a real shared-reference example, search and year filters, overlap counts, directional chain diagrams and collection analytics. Browser checks exposed a missing inline SVG, citation bands in alphabetical order and scroll position carrying over between views. The revisions use an embedded image, explicit numeric ordering and a scroll reset on navigation. AppTest also exposed a year filter reset, fixed by preserving widget state. The full suite passed with 35 tests, including five dashboard tests. The live benchmark checked equal distance maps and reproduced the indexed and scan operation counts. The dashboard labels coverage limits because a missing link in this snapshot may exist elsewhere.
+
+## December 12, 2026 · ChatGPT / Codex · Submission preparation
+
+Shawn asked Codex to publish the dashboard changes and help plan a narrated screen recording. The plan follows the latent diffusion and SuperGlue example through search, comparison and path finding. It uses operation counts for the performance comparison because timing varies by machine. The recording notes stay separate from the submitted code. Shawn will record and explain the project himself.

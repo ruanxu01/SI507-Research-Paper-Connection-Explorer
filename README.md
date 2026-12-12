@@ -6,7 +6,42 @@ What connects a paper about generating images to one about matching image featur
 
 ## Run the project
 
-From the repository root, use Python 3.10 or newer. Both interfaces use the Python standard library. The snapshot is included, so the demo runs offline.
+Run the commands below from the repository root. The snapshot is included. After installing dependencies, you can explore it offline without an API key.
+
+### Streamlit dashboard
+
+Use Python 3.11 or newer (tested with 3.13). To install the dashboard and its tests in a virtual environment on Windows PowerShell, run
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m streamlit run streamlit_app.py
+```
+
+On macOS or Linux, run
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m streamlit run streamlit_app.py
+```
+
+Open the local URL printed by Streamlit (usually [localhost:8501](http://localhost:8501)). Stop with Ctrl+C. Add `--server.port 8502` if another app is on port 8501. For just the dashboard, install `requirements.txt` instead.
+
+1. **Overview** shows coverage, the five most cited local records and publication years. In the example, each outer dot is a reference unique to one paper. The gold dot is the shared work.
+2. **Search papers** accepts a title fragment or OpenAlex ID or URL. Press Enter, choose a year and sort order, then select a result to see its references and local citers. Separate versions may share a title. Check their IDs.
+3. **Compare** shows how the observed reference lists overlap. From Overview, choose **Explore this pair** to reproduce the latent diffusion and SuperGlue comparison.
+4. **Citation chain** keeps the selected pair. Choose **Trace this connection** from Compare, then switch between **Either direction** and **Follow references**. Arrows always point to the cited paper.
+5. **Analytics** shows connected groups, citation counts and enrichment results. **Run benchmark** compares indexed and flat BFS on this computer and checks the full distance maps before plotting the times.
+
+The archive flags 295 bibliographies as truncated. The remaining lists may also be incomplete. Paths, overlaps and rankings describe only recorded citations.
+
+### Standard-library browser and CLI
+
+These interfaces work with Python 3.10 or newer and need no extra packages.
 
 ```sh
 python -m explorer web
@@ -55,13 +90,15 @@ The live importer accepts an optional `OPENALEX_API_KEY` environment variable an
 
 ## Evaluate the project
 
+In an activated environment with Python 3.11 or newer, run the full suite and the standalone benchmark with
+
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m explorer.benchmark
 ```
 
-The tests enumerate all 64 directed graphs on three labeled works and check both traversal modes against an exhaustive simple-path oracle. Other tests exercise competing path lengths, boundary works, duplicate metadata, cursor handling, snapshot writes and interface results. The benchmark compares distance maps from the same starting paper on three nested real samples and times both representations.
+The tests enumerate all 64 directed graphs on three labeled works and check both traversal modes against an exhaustive simple-path oracle. Other tests exercise competing path lengths, boundary works, duplicate metadata, cursor handling, snapshot writes and interface results. Streamlit AppTest drives the dashboard widgets. With pytest alone, the dashboard module skips. Install the development requirements above to include it. The benchmark compares distance maps from the same starting paper on three nested real samples and times both representations.
 
 | File | Role |
 | --- | --- |
@@ -69,5 +106,6 @@ The tests enumerate all 64 directed graphs on three labeled works and check both
 | [AI_LOG.md](AI_LOG.md) | How model assistance was used and checked |
 | [explorer/data.py](explorer/data.py), [explorer/collect.py](explorer/collect.py) | Domain records, snapshot format and acquisition |
 | [explorer/graph.py](explorer/graph.py) | Citation indexes, comparisons and shortest chains |
+| [streamlit_app.py](streamlit_app.py), [dashboard_visuals.py](explorer/dashboard_visuals.py) | Streamlit navigation, paper selection, diagrams and charts |
 | [explorer/benchmark.py](explorer/benchmark.py) | Flat-list baseline and scale experiments |
 | [tests](tests/) | Offline pytest evaluation |

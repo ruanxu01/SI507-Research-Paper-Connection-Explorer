@@ -1,0 +1,45 @@
+/* The Streamlit app has a separate theme from the standard-library web UI. */
+.stMainBlockContainer { max-width: 1310px; padding: 3.6rem 5% 4rem; }
+[data-testid="stSidebar"] { border-right: 1px solid #dce4de; }
+[data-testid="stSidebarUserContent"] { padding: 0 .6rem 1rem; }
+.brand { display:flex; gap:12px; align-items:center; font: bold 20px Georgia,serif; margin-bottom:2.25rem; }
+.brand small, .node small { display:block; font: 13px/1.7 sans-serif; color:#566c66; }
+.eyebrow { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:#397266; }
+[data-testid="stSidebar"] button[kind] { justify-content:flex-start; padding:.7rem .85rem; gap:.7rem; }
+[data-testid="stSidebar"] button[kind=primary] { background:#d9ebe3; border-color:transparent; color:#075d4d; }
+[data-testid="stSidebar"] button[kind=primary] p { font-weight:650; }
+.source { border-top:1px solid #d7e1da; margin-top:1.25rem; padding-top:1.5rem; color:#566c66; font-size:14px; line-height:1.8; }
+.source strong { display:inline-block; margin-top:.5rem; color:#203e37; }
+.source span { color:#098871; font-size:12px; }
+.heading { color:#566c66; font-size:16px; margin-bottom:.55rem; }
+.heading h1, .question, .paper-title { color:#132f2a; font: 500 clamp(33px,3.3vw,48px)/1.13 Georgia,serif; letter-spacing:-.035em; padding:0; margin:0 0 .55rem; }
+.metrics { display:grid; grid-auto-columns:1fr; grid-auto-flow:column; background:white; border:1px solid #dce4de; border-radius:15px; padding:1.12rem 0; margin-bottom:.3rem; }
+.metrics div { padding:0 1.55rem; border-left:1px solid #dce4de; display:grid; align-content:start; }
+.metrics div:first-child { border:none; }
+.metrics span { font-size:14px; font-weight:600; }
+.metrics strong { font-size:clamp(24px,2.2vw,35px); font-weight:600; letter-spacing:-.03em; line-height:1.36; }
+.metrics small { color:#566c66; font-size:13px; }
+.st-key-feature { background:linear-gradient(110deg,#edf5ef,#f3f7f3 60%,#f5f4fa); border-radius:16px; padding:1.55rem 2rem; margin-bottom:.45rem; }
+.question, .paper-title { font-size:clamp(25px,2.35vw,35px); margin:.55rem 0; line-height:1.16; }
+.description { font-size:15px; color:#465e57; line-height:1.55; max-width:460px; }
+[data-testid="stMain"] h3 { font-size:1.19rem; font-weight:650; letter-spacing:-.025em; padding:0; margin:0; }
+[class*="st-key-rank_"] { border-bottom:1px solid #e0e8e2; padding-bottom:.35rem; }
+[class*="st-key-rank_"] button[kind] { text-align:left; padding:0; justify-content:flex-start; min-height:1.8rem; }
+[class*="st-key-rank_"] button p { font-size:14px; color:#12685b; }
+[class*="st-key-rank_"] button:hover p { text-decoration:underline; }
+.count { font-variant-numeric:tabular-nums; text-align:right; font-size:15px; font-weight:650; }
+.overlap { display:flex; width:100%; height:20px; background:#dde5df; border-radius:6px; overflow:hidden; }
+.legend { display:flex; gap:20px; flex-wrap:wrap; font-size:14px; margin-top:.6rem; }
+.node, .edge { display:flex; gap:1rem; align-items:center; }
+.node { background:white; padding:1rem; border:1px solid #dce4de; border-radius:12px; font-weight:600; }
+.node b, .edge b { text-align:center; line-height:34px; min-width:34px; color:#086755; }
+.node b { background:#dcefe7; border-radius:50%; }
+.edge { padding:0 1rem; font-size:14px; color:#566c66; }
+.edge b { font:24px/42px sans-serif; }
+@media(max-width:930px){
+  .metrics {grid-auto-flow:row;grid-template-columns:repeat(2,1fr);row-gap:1rem;}
+  .metrics div {padding:0 .85rem;}
+  .metrics div:nth-child(odd) {border:none;}
+  .st-key-feature {padding:1.2rem;}
+  .stMainBlockContainer {padding:4rem 1.1rem 2rem;}
+}
